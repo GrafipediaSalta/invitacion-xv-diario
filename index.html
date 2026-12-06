@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diario de mis 15 · Sofía</title>
+<meta name="description" content="Te dejo leer algo muy mío… Mis 15, sábado 16 de octubre de 2027. Invitación de muestra de Grafipedia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grafipediasalta.github.io/invitacion-xv-diario/">
+<meta property="og:title" content="Diario de mis 15 · Sofía">
+<meta property="og:description" content="Te dejo leer algo muy mío… Sábado 16 de octubre de 2027.">
+<meta property="og:image" content="https://grafipediasalta.github.io/invitacion-xv-diario/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diario coral con candado dorado y una polaroid de Sofía sobre un escritorio de madera">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: tierno, íntimo, de día. IDEA: el diario de tela de la quinceañera, con recortes pegados.
+   PICTURE: diario real con candado sobre un escritorio con luz de ventana.
+   COLOUR: papel #F5EEE4, coral #E07A5F, azul tinta #5B7DB1, ciruela #3A2E39. TYPE: Fraunces + DM Sans.
+   LAYOUT: una columna de recortes pegados sobre el escritorio, 360–430 px. */
+@font-face{font-family:Fraunces;font-style:normal;font-weight:400;src:url(a/fraunces-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:400;src:url(a/fraunces-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:600;src:url(a/fraunces-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Caveat;font-weight:500;src:url(a/caveat-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:400;src:url(a/dm-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(a/dm-sans-latin-700-normal.woff2) format('woff2');font-display:swap}
+:root{--papel:#F5EEE4;--coral:#E07A5F;--azul:#5B7DB1;--ciruela:#3A2E39;--coraltx:#B8513A;--azultx:#3F5F92;color-scheme:light;--hoja:url(a/hoja.webp);--tile:url(a/hoja_tile.webp);--L:32px;--esc:url(a/escritorio.webp)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{overflow-x:clip}
+body{color:var(--ciruela);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;background:#C99A6B}
+h1,h2,h3,.fr{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+.it{font-style:italic}
+.mano{font-family:Caveat,'Segoe Print',cursive;font-weight:500}
+img{display:block;max-width:100%}
+.fondo{position:fixed;inset:0;background:var(--esc) center/cover;z-index:-1}
+.fondo::after{content:"";position:absolute;inset:0;background:rgba(245,238,228,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--ciruela);color:var(--papel);font:700 16px 'DM Sans',sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 10px rgba(58,46,57,.25)}
+.btn.sec{background:var(--papel);color:var(--ciruela);box-shadow:inset 0 0 0 2px var(--ciruela)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.muestra{display:inline-block;font-size:13px;background:var(--ciruela);color:var(--papel);padding:3px 10px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<audio id="audio" src="a/musica.mp3" preload="auto" loop></audio>
+
+<!-- ============ APERTURA ============ -->
+<style>
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--esc) center/cover;transition:opacity 1.2s ease}
+#intro.fuera{opacity:0;pointer-events:none}
+.escena{display:flex;flex-direction:column;align-items:center;gap:22px}
+.libro{position:relative;width:min(60vw,290px);aspect-ratio:640/903;perspective:1800px;transform-origin:left center;transition:transform 1.4s cubic-bezier(.6,.05,.3,1);filter:drop-shadow(0 18px 22px rgba(58,46,57,.35))}
+.libro.abierta{transform:translateX(50%) scale(.8)}
+.capa{position:absolute;inset:0}
+.base{background:var(--hoja) center/cover;border-radius:2px 6px 6px 2px;padding:22% 10% 10% 20%;display:flex;flex-direction:column;gap:10px}
+.base .mano{margin:0;font-size:clamp(19px,5.6vw,26px);line-height:1.15}
+.hojav{transform-origin:left center;transform-style:preserve-3d;transition:transform 1s ease-in-out}
+.hojav>div,.tapa>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hojav .f{background:var(--hoja) center/cover;border-radius:2px 6px 6px 2px}
+.hojav .b{background:var(--hoja) center/cover;transform:rotateY(180deg) scaleX(-1);filter:brightness(.96)}
+.hojav.vuelta{transform:rotateY(-178deg)}
+#h1{z-index:2}#h2{z-index:1}
+.libro.tapaok .tapa{z-index:0}.libro.tapaok #h1{z-index:4}.libro.tapaok #h2.vuelta{z-index:5}
+.base{z-index:0}
+.tapa{z-index:3;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.55,.05,.35,1)}
+.tapa.vuelta{transform:rotateY(-180deg)}
+.tapa .tf img,.tapa .tb img{width:100%;height:100%;object-fit:fill}
+.tapa .tb{transform:rotateY(180deg)}
+.etiqueta{position:absolute;left:23.3%;top:24.4%;width:57.8%;height:19.3%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4%}
+.etiqueta .fr{font-size:clamp(15px,5vw,23px);font-style:italic}
+.etiqueta small{font-size:clamp(11px,3.2vw,14px);letter-spacing:.02em}
+.banda{position:absolute;z-index:6;left:73%;top:-1.5%;width:9%;height:103%;transition:transform 1s ease-in,opacity 1s}
+.banda.cae{transform:translateY(40%) rotate(6deg);opacity:0}
+.candado{position:absolute;z-index:7;left:69%;top:46%;width:17%;padding:0;border:0;background:none;cursor:pointer;transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity 1s}
+.candado img{width:100%;filter:drop-shadow(0 6px 6px rgba(58,46,57,.4))}
+.candado .ab{display:none}.candado.libre .ce{display:none}.candado.libre .ab{display:block}
+.candado.libre{animation:sacude .4s}
+.candado.cae{transform:translateY(90vh) rotate(40deg);opacity:0}
+.candado::before{content:"";position:absolute;left:50%;top:62%;width:130%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;border:3px solid var(--papel);box-shadow:0 0 0 3px var(--coral);animation:late 1.6s ease-out infinite;pointer-events:none}
+.candado.libre::before{display:none}
+@keyframes late{0%{scale:.6;opacity:.95}100%{scale:1.25;opacity:0}}
+@keyframes sacude{25%{rotate:-8deg}75%{rotate:8deg}}
+.toca{background:var(--papel);padding:10px 18px;border-radius:999px;font:700 17px 'DM Sans',sans-serif;box-shadow:0 4px 12px rgba(58,46,57,.25);transition:opacity .5s}
+.toca.fuera{opacity:0}
+.saltar{position:absolute;z-index:70;top:14px;right:14px;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:rgba(245,238,228,.92);color:var(--ciruela);font:700 15px 'DM Sans',sans-serif;cursor:pointer}
+.cae-item{position:fixed;top:-20vh;pointer-events:none;z-index:60;animation:cae var(--d,3s) cubic-bezier(.3,.1,.4,1) forwards}
+@keyframes cae{to{transform:translate(var(--x,0),125vh) rotate(var(--r,200deg))}}
+.pol.pol-cae{position:fixed;margin:0;width:min(36vw,160px);z-index:58;pointer-events:none;opacity:0;animation:polcae 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes polcae{from{opacity:0;transform:translateY(-60vh) rotate(0)}to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+</style>
+<section id="intro" aria-label="Apertura de la invitación">
+  <button class="saltar" id="saltar" type="button">Saltar</button>
+  <div class="escena">
+    <div class="libro" id="libro">
+      <div class="capa base">
+        <p class="mano" id="paraInicio">Querido diario:</p>
+        <p class="mano">Te dejo leer algo muy mío…</p>
+      </div>
+      <div class="capa hojav" id="h2"><div class="f"></div><div class="b"></div></div>
+      <div class="capa hojav" id="h1"><div class="f"></div><div class="b"></div></div>
+      <div class="capa tapa" id="tapa">
+        <div class="tf"><img src="a/cerrado.webp" alt=""><div class="etiqueta"><span class="fr">Diario de Sofía</span><small>mis 15 años</small></div></div>
+        <div class="tb"><img src="a/guarda.webp" alt=""></div>
+      </div>
+      <img class="banda" id="banda" src="a/banda.webp" alt="">
+      <button class="candado" id="candado" type="button" aria-label="Abrir el diario">
+        <img class="ce" src="a/candado_c.webp" alt=""><img class="ab" src="a/candado_a.webp" alt="">
+      </button>
+    </div>
+    <p class="toca" id="toca">Tocá el candado</p>
+  </div>
+</section>
+
+<!-- ============ CONTENIDO ============ -->
+<style>
+main{max-width:440px;margin:0 auto;padding:32px 16px 48px;display:flex;flex-direction:column;gap:68px}
+.pegado{position:relative;box-shadow:0 12px 26px rgba(58,46,57,.28);rotate:var(--rot,0deg)}
+.hoja{background:var(--tile) 0 9px/628px 256px repeat-y #FBF6EC;padding:32px 18px 32px 58px;border-radius:2px;line-height:var(--L)}
+.hoja>*,.hoja p,.hoja h1,.hoja h2,.hoja li{margin:0;line-height:var(--L)}
+.hoja .mano{font-size:25px}
+.hoja h2.mano{font-size:40px;margin-top:var(--L);position:relative;top:-3px}
+.hoja .sans{position:relative;top:3px}
+.hoja .vacia{height:var(--L)}
+.washi{position:absolute;width:120px;opacity:.88;z-index:2;pointer-events:none}
+.r{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.r.v{opacity:1;transform:none}
+.etq{font-size:14px;font-weight:700;color:var(--azultx);margin:0 0 6px}
+h2{font-size:clamp(30px,8.5vw,38px);margin-bottom:12px}
+p{margin:0 0 12px}
+</style>
+<main id="contenido" aria-hidden="true">
+
+<!-- Portada -->
+<style>
+.portada .querido{font-size:31px!important;color:var(--azultx)}
+.portada h1{font-size:clamp(66px,20vw,84px);font-weight:600;line-height:96px!important;letter-spacing:-.01em;position:relative;top:9px}
+.portada .fecha{font-weight:700;font-size:16px;white-space:nowrap}
+.para{color:var(--ciruela)}
+.pol{position:relative;width:62%;margin:22px 0 0 auto;rotate:4deg}
+.pol .foto{position:absolute;left:5.5%;top:5%;width:89%;height:75%;object-fit:cover}
+.pol .marco{position:relative;width:100%;filter:drop-shadow(0 8px 10px rgba(58,46,57,.3))}
+.pol{container-type:inline-size}
+.pol figcaption{position:absolute;left:5%;right:5%;top:81%;bottom:2%;display:flex;align-items:center;justify-content:center;text-align:center;font:500 9cqw/1.02 Caveat,cursive;text-wrap:balance}
+.flor-p{position:absolute;width:110px;left:-14px;bottom:30px;rotate:-14deg;pointer-events:none}
+</style>
+<section class="pegado hoja portada r" style="--rot:-1deg">
+  <img class="washi" src="a/washi2.webp" alt="" style="top:-14px;left:36%;rotate:-4deg">
+  <p class="para mano" id="paraPortada" hidden></p>
+  <p class="querido mano">¡Llegaron mis 15!</p>
+  <h1>Sofía</h1>
+  <p class="fecha sans">Sábado 16 de octubre de 2027</p>
+  <p class="sans"><span class="muestra">Datos de muestra</span></p>
+  <figure class="pol snap" style="margin-right:0;margin-top:var(--L)">
+    <img class="foto" src="a/foto3.webp" alt="Sofía con su vestido de 15, sonriendo en un jardín">
+    <img class="marco" src="a/polaroid.webp" alt="">
+    <figcaption>lista para mi noche</figcaption>
+  </figure>
+  <img class="flor-p" src="a/flor_hort.webp" alt="">
+</section>
+
+<!-- Cuenta regresiva -->
+<style>
+.nota{width:88%;margin:0 auto;aspect-ratio:700/673;background:url(a/nota.webp) center/100% 100%;padding:16% 12% 14%;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:none;filter:drop-shadow(0 10px 14px rgba(58,46,57,.25))}
+.nota h2{font-style:italic;font-size:clamp(26px,7.5vw,32px)}
+.cuenta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+.cuenta b{display:block;font:600 clamp(27px,8vw,36px)/1 Fraunces,serif}
+.cuenta span{font-size:14px}
+.lapiz{position:absolute;width:44%;right:-6%;bottom:-10%;rotate:-18deg;pointer-events:none}
+</style>
+<section class="pegado nota r" style="--rot:2deg" aria-label="Cuenta regresiva">
+  <h2>Faltan…</h2>
+  <div class="cuenta" id="cuenta"><div><b id="cd-d">—</b><span>días</span></div><div><b id="cd-h">—</b><span>horas</span></div><div><b id="cd-m">—</b><span>min</span></div><div><b id="cd-s">—</b><span>seg</span></div></div>
+  <img class="lapiz" src="a/clip_lapiz.webp" alt="">
+</section>
+
+<!-- Carta -->
+<style>
+.carta .firma{font-size:34px!important;color:var(--coraltx);text-align:right}
+</style>
+<section class="pegado hoja carta r" style="--rot:-1.2deg">
+  <img class="washi" src="a/washi3.webp" alt="" style="top:-12px;right:-18px;rotate:28deg;width:110px">
+  <p class="etq sans">Página 15</p>
+  <h2 class="mano" style="margin-top:0">Querido diario:</h2>
+  <p class="mano">Hoy me di cuenta de que en estas hojas está todo: mis primeros dibujos, los secretos con mis amigas, las canciones que no paraba de escuchar y los sueños que todavía tengo.</p>
+  <div class="vacia"></div>
+  <p class="mano">Por eso esta vez no quiero guardármelo. Te dejo leer un pedacito, porque vos también sos parte de mi historia, y quiero que el día que cumpla 15 estés conmigo.</p>
+  <p class="firma mano">Sofi</p>
+</section>
+
+<!-- Cuándo y dónde -->
+<style>
+.entrada-w{position:relative;filter:drop-shadow(0 12px 16px rgba(58,46,57,.3))}
+.entrada{position:relative;aspect-ratio:1100/573;background:url(a/entrada.webp) center/100% 100%}
+.ent-top{position:absolute;left:8%;top:9.5%;width:70%;height:13%;display:flex;align-items:center;justify-content:center;color:var(--papel);font:700 clamp(12px,3.4vw,15px) 'DM Sans',sans-serif;letter-spacing:.04em}
+.ent-cuerpo{position:absolute;left:8%;top:26%;width:70%;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;padding:0 4%}
+.ent-cuerpo .fr{font-size:clamp(18px,5.4vw,24px);font-weight:600}
+.ent-cuerpo .hora{font:italic clamp(16px,4.6vw,20px) Fraunces,serif;color:var(--azultx)}
+.ent-cuerpo small{font-size:clamp(12px,3.3vw,14px);line-height:1.3}
+.ent-cuerpo .exc{font:italic clamp(19px,5.6vw,26px)/1.2 Fraunces,serif;max-width:16ch;text-wrap:balance}
+.talon{position:absolute;right:4.5%;top:16%;height:68%;width:9%;display:flex;align-items:center;justify-content:center}
+.talon span{writing-mode:vertical-rl;color:var(--papel);font:700 clamp(11px,3vw,13px) 'DM Sans',sans-serif;letter-spacing:.08em}
+.lugar-txt{background:var(--papel);padding:18px;margin-top:34px;border-radius:2px;text-align:center}
+.lugar-txt .fr{font-size:24px}
+</style>
+<section class="r" aria-labelledby="t-cuando">
+  <div class="entrada-w" style="rotate:-2deg">
+    <img class="washi" src="a/washi1.webp" alt="" style="top:-10px;left:-22px;rotate:-32deg;width:100px">
+    <div class="entrada">
+      <div class="ent-top">ENTRADA · MIS 15</div>
+      <div class="ent-cuerpo">
+        <span class="exc">Acceso exclusivo para mis amigos y la gente que amo</span>
+      </div>
+      <div class="talon"><span>Nº 015</span></div>
+    </div>
+  </div>
+  <div class="lugar-txt pegado" style="--rot:1deg">
+    <h2 id="t-cuando" class="it">Cuándo y dónde</h2>
+    <p>Sábado 16 de octubre de 2027, de 21:30 a 05:00.<br><b>Salón Los Ceibos</b>, Av. Reyes Católicos 1500, Salta.</p>
+    <div class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.%20Reyes%20Cat%C3%B3licos%201500%2C%20Salta">Cómo llegar</a>
+      <a class="btn sec" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis%2015%20-%20Sof%C3%ADa&dates=20271017T003000Z/20271017T080000Z&details=Fiesta%20de%2015%20de%20Sof%C3%ADa&location=Sal%C3%B3n%20Los%20Ceibos%2C%20Av.%20Reyes%20Cat%C3%B3licos%201500%2C%20Salta">Agendar</a>
+      <a class="btn sec" id="ics" download="mis-15-sofia.ics" href="#">Archivo .ics</a>
+    </div>
+  </div>
+</section>
+
+<!-- Dress code -->
+<style>
+.dress{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px;align-items:center}
+.dress .rec{filter:drop-shadow(0 10px 14px rgba(58,46,57,.3));rotate:-3deg}
+.dress .txt{background:var(--papel);padding:18px 16px;rotate:2deg}
+.dress h2{font-size:clamp(28px,8vw,34px)}
+.dress .estilo{font:italic clamp(19px,5.4vw,23px)/1.2 Fraunces,serif;color:var(--azultx);margin-bottom:8px}
+.dress p{font-size:16px}
+</style>
+<section class="dress r" aria-labelledby="t-dress">
+  <img class="rec" src="a/revista.webp" alt="Recorte de revista con un vestido en coral y celeste">
+  <div class="txt pegado">
+    <img class="washi" src="a/washi4.webp" alt="" style="top:-12px;left:20%;width:90px;rotate:-6deg">
+    <h2 id="t-dress">Dress code</h2>
+    <p class="estilo">Elegante sport, en tonos pastel</p>
+    <p>Recorté esta foto para inspirarte con los colores: coral, celeste y crema.</p>
+    <span class="muestra">[muestra]</span>
+  </div>
+</section>
+
+<!-- Trago -->
+<style>
+.trago{position:relative}
+.trago .etq-t{display:inline-block;background:var(--papel);padding:4px 12px;font-weight:700;font-size:15px;margin:0 0 10px;rotate:-2deg;box-shadow:0 4px 10px rgba(58,46,57,.2)}
+.ficha{position:relative;container-type:inline-size;aspect-ratio:800/551;background:url(a/ficha.webp) center/100% 100%;filter:drop-shadow(0 10px 14px rgba(58,46,57,.28));rotate:1.5deg}
+.fl{position:absolute;left:9%;font:500 6.3cqw/1 Caveat,cursive;white-space:nowrap}
+.fl.tit{left:24%;font-size:7.6cqw;bottom:calc(100% - 20.05% + .26em)}
+.fl.sin{color:var(--azultx)}
+.vaso{position:absolute;right:-2%;bottom:-8%;width:32%;filter:drop-shadow(0 10px 10px rgba(58,46,57,.3))}
+.grandes{background:var(--papel);padding:18px 18px 16px;margin:30px 8% 0 4%;rotate:-1.5deg}
+.grandes h3{font-size:24px;font-style:italic;margin-bottom:6px}
+.grandes p{font-size:16px;margin:0 0 10px}
+.mayor{display:inline-block;background:var(--ciruela);color:var(--papel);font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px}
+</style>
+<section class="trago r" aria-labelledby="t-trago">
+  <p class="etq-t">Trago sugerido</p>
+  <div class="ficha">
+    <h2 id="t-trago" class="fl tit">Limonada de diario</h2>
+    <p class="fl" style="left:25%;bottom:calc(100% - 34.66% + .26em)">frutillas pisadas</p>
+    <p class="fl" style="bottom:calc(100% - 49% + .26em)">hojas de menta</p>
+    <p class="fl" style="bottom:calc(100% - 63.34% + .26em)">jugo de limón</p>
+    <p class="fl" style="bottom:calc(100% - 77.86% + .26em)">soda bien fría</p>
+    <p class="fl sin" style="bottom:calc(100% - 91.92% + .26em)">¡sin alcohol!</p>
+    <img class="vaso" src="a/trago.webp" alt="Vaso de limonada de frutilla con menta">
+  </div>
+  <div class="grandes pegado">
+    <img class="washi" src="a/washi3.webp" alt="" style="top:-12px;left:34%;width:90px;rotate:4deg">
+    <h3>La de los grandes</h3>
+    <p>La misma limonada de diario, con un chorrito de gin.</p>
+    <span class="mayor">Solo mayores de 18</span>
+  </div>
+</section>
+
+<!-- RSVP -->
+<style>
+.lista{list-style:none;padding:0}
+.lista li{display:flex;gap:10px;align-items:flex-end;height:var(--L)}
+.lista li span.t{position:relative;top:-1px}
+.caja{flex:none;width:22px;height:22px;margin-bottom:5px;border:2.5px solid var(--ciruela);border-radius:3px;display:grid;place-items:center;font:700 22px/1 Caveat,cursive;color:var(--coraltx)}
+.lista .vos .t{color:var(--coraltx)}
+.lista .vos .caja{border-color:var(--coral);animation:late2 1.6s infinite}
+@keyframes late2{50%{box-shadow:0 0 0 6px rgba(224,122,95,.25)}}
+.btns.snap{margin-top:var(--L)}
+</style>
+<section class="pegado hoja r" style="--rot:1deg" aria-labelledby="t-rsvp">
+  <img class="washi" src="a/washi1.webp" alt="" style="top:-14px;left:30%;rotate:3deg">
+  <h2 id="t-rsvp" class="mano" style="margin-top:0">Lista para mi noche</h2>
+  <ul class="lista mano">
+    <li><span class="caja">✓</span><span class="t">vestido elegido</span></li>
+    <li><span class="caja">✓</span><span class="t">playlist armada</span></li>
+    <li><span class="caja">✓</span><span class="t">zapatillas para bailar</span></li>
+    <li class="vos"><span class="caja" id="cajaVos"></span><span class="t">vos, confirmando</span></li>
+  </ul>
+  <div class="vacia"></div>
+  <p class="mano">Confirmame antes del viernes 1 de octubre de 2027.</p>
+  <div class="btns snap">
+    <a class="btn" id="btnConfirmar" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
+    <a class="btn sec" id="btnMensaje" target="_blank" rel="noopener" href="#">Dejale un mensaje</a>
+  </div>
+  <p class="sans" style="font-size:14px;text-align:center">WhatsApp de muestra: <span style="white-space:nowrap">387 305-7680</span></p>
+</section>
+
+<!-- Galería -->
+<style>
+.gal h2{text-align:center;color:var(--ciruela);background:var(--papel);padding:10px 16px;width:max-content;max-width:100%;margin:0 auto 16px;rotate:-1.5deg;box-shadow:0 6px 14px rgba(58,46,57,.2)}
+.carril{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carril::-webkit-scrollbar{display:none}
+.carril figure{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:10px 0 18px;display:flex;justify-content:center}
+.carril .pol{width:78%;margin:0;rotate:var(--rr)}
+.galnav{display:flex;align-items:center;justify-content:center;gap:16px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ciruela);color:var(--papel);font:700 22px/1 'DM Sans',sans-serif;cursor:pointer}
+.galnav span{background:var(--papel);padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+</style>
+<section class="gal r" aria-labelledby="t-gal">
+  <h2 id="t-gal" class="it">Mis 15 años en fotos</h2>
+  <div class="carril" id="carril" tabindex="0" aria-label="Galería de fotos"></div>
+  <div class="galnav"><button type="button" id="ant" aria-label="Foto anterior">‹</button><span id="cont">1 / 4</span><button type="button" id="sig" aria-label="Foto siguiente">›</button></div>
+</section>
+
+<!-- Playlist -->
+<style>
+.play{background:var(--papel);padding:22px 20px;text-align:center}
+.play .cas{width:78%;margin:-50px auto 10px;rotate:-4deg;filter:drop-shadow(0 10px 12px rgba(58,46,57,.3))}
+.cas-w{position:relative}
+.cas-etq{position:absolute;left:0;right:0;top:9%;margin:auto;width:60%;text-align:center;font-size:clamp(19px,5.4vw,24px);color:var(--ciruela);rotate:-4deg}
+</style>
+<section class="pegado play r" style="--rot:-1deg;margin-top:30px" aria-labelledby="t-play">
+  <div class="cas-w"><img class="cas" src="a/casete.webp" alt="Casete con la playlist del diario"><span class="cas-etq mano">la playlist de Sofi</span></div>
+  <h2 id="t-play" class="it">Las canciones de mi vida</h2>
+  <p>¿Qué tema no puede faltar en mi noche? Pedímelo y lo sumo a la playlist.</p>
+  <div class="btns"><a class="btn" id="btnTema" target="_blank" rel="noopener" href="#">Pedir un tema</a></div>
+</section>
+
+<!-- Álbum compartido -->
+<style>
+.album{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:start}
+.qr{position:relative;background:#FBF6EE;padding:8px;rotate:-3deg;box-shadow:0 8px 14px rgba(58,46,57,.25)}
+.album .qr{margin-top:8px}
+</style>
+<section class="pegado hoja r" style="--rot:.8deg" aria-labelledby="t-album">
+  <div class="album snap">
+    <div class="qr"><img class="washi" src="a/washi2.webp" alt="" style="top:-14px;left:10%;width:90px;rotate:-8deg"><img src="a/qr.png" alt="Código QR para subir fotos de la fiesta"></div>
+    <div><h2 id="t-album" class="mano" style="margin-top:0">Subí tus fotos</h2><p class="mano">Escaneá el código en la fiesta y sumalas a mi álbum.</p><p class="sans"><span class="muestra">QR de muestra</span></p></div>
+  </div>
+  <div class="btns snap" style="margin-top:var(--L)"><a class="btn sec" target="_blank" rel="noopener" href="https://grafipediasalta.github.io/">Abrir el álbum</a></div>
+</section>
+
+<!-- Cierre -->
+<style>
+.cierre{text-align:center}
+.cierre .flores{width:80%;margin:16px auto 0}
+.firmaG{margin:30px auto 0;max-width:440px;text-align:center;font-size:14px;background:rgba(245,238,228,.92);padding:10px 14px;border-radius:999px}
+.firmaG a{color:var(--ciruela)}
+</style>
+<section class="pegado hoja cierre r" style="--rot:-1deg">
+  <h2 class="mano" style="margin-top:0">Gracias por ser parte de mi historia</h2>
+  <div class="vacia"></div>
+  <p class="mano">Te espero para escribir juntos la página más linda de este diario.</p>
+  <p class="mano" style="font-size:34px;color:var(--coraltx)">Sofía</p>
+  <img class="flores snap" src="a/flores.webp" alt="">
+</section>
+<style>
+.musica{position:fixed;right:14px;bottom:14px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--ciruela);color:var(--papel);font:700 15px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(58,46,57,.35);display:none;align-items:center;justify-content:center}
+.musica.on{display:flex}
+.musica .ic{font-size:22px;line-height:1}
+.musica.sonando::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--coral);animation:late 2s ease-out infinite}
+</style>
+<button class="musica" id="btnMusica" type="button" aria-label="Pausar la música" aria-pressed="true"><span class="ic" aria-hidden="true">♪</span></button>
+<p class="firmaG">Invitación diseñada por Grafipedia · <a href="https://grafipedia.tiendup.com" target="_blank" rel="noopener">grafipedia.tiendup.com</a></p>
+</main>
+
+<script>
+{
+const WA='5493873057680';
+const FOTOS=[['a/foto1.webp','Con 1 año y ya me reía así','Sofía bebé sentada en una manta, riéndose','-3deg'],['a/foto2.webp','8 años: trenzas y helado de frutilla','Sofía a los 8 años con un helado en la plaza','2.5deg'],['a/foto3.webp','Hoy, lista para mi noche','Sofía con su vestido de 15 en un jardín','-2deg'],['a/foto4.webp','Y a girar…','Sofía girando con su vestido de 15','3deg']];
+const PETALOS=['a/petalo1.webp','a/petalo2.webp','a/petalo3.webp'];
+const POLA='a/polaroid.webp';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* nombre del invitado: ?para=Nombre o #Nombre */
+let para='';
+try{para=new URLSearchParams(location.search).get('para')||''}catch(e){}
+if(!para&&/^#[\p{L} \-]{2,30}$/u.test(decodeURIComponent(location.hash)))para=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');
+para=para.trim().slice(0,30);
+if(para){$('paraInicio').textContent='Este diario es para '+para;const p=$('paraPortada');p.textContent='Este diario es para '+para;p.hidden=false}
+const soy=para?' Soy '+para+'.':'';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+$('btnConfirmar').href=wa('¡Hola, Sofi!'+soy+' Confirmo que voy a tus 15 el sábado 16 de octubre.');
+$('btnMensaje').href=wa('¡Hola, Sofi!'+soy+' Te dejo un mensaje para tu diario: ');
+$('btnTema').href=wa('¡Hola, Sofi!'+soy+' Para la playlist de tu diario te pido: ');
+$('btnConfirmar').addEventListener('click',()=>{$('cajaVos').textContent='✓'});
+
+/* .ics */
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grafipedia//Invitaciones//ES','BEGIN:VEVENT','UID:xv-sofia-20271016@grafipedia','DTSTAMP:20261205T000000Z','DTSTART:20271017T003000Z','DTEND:20271017T080000Z','SUMMARY:Mis 15 - Sofía','LOCATION:Salón Los Ceibos\\, Av. Reyes Católicos 1500\\, Salta','END:VEVENT','END:VCALENDAR'].join('\r\n');
+$('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+
+/* cuenta regresiva */
+const meta=new Date('2027-10-16T21:30:00-03:00').getTime();
+const dos=n=>String(n).padStart(2,'0');
+function tic(){let s=Math.max(0,Math.floor((meta-Date.now())/1000));$('cd-d').textContent=Math.floor(s/86400);$('cd-h').textContent=dos(Math.floor(s%86400/3600));$('cd-m').textContent=dos(Math.floor(s%3600/60));$('cd-s').textContent=dos(s%60)}
+tic();setInterval(tic,1000);
+
+/* galería */
+const carril=$('carril');
+carril.innerHTML=FOTOS.map(f=>`<figure><div class="pol" style="--rr:${f[3]}"><img class="foto" src="${f[0]}" alt="${f[2]}"><img class="marco" src="${POLA}" alt=""><figcaption>${f[1]}</figcaption></div></figure>`).join('');
+let idx=0;
+const ir=i=>{idx=(i+FOTOS.length)%FOTOS.length;carril.scrollTo({left:idx*carril.clientWidth,behavior:reduce?'auto':'smooth'})};
+$('ant').onclick=()=>ir(idx-1);$('sig').onclick=()=>ir(idx+1);
+carril.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ir(idx-1);if(e.key==='ArrowRight')ir(idx+1)});
+carril.addEventListener('scroll',()=>{idx=Math.round(carril.scrollLeft/carril.clientWidth);$('cont').textContent=(idx+1)+' / '+FOTOS.length},{passive:true});
+
+/* aparición al hacer scroll */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+/* apertura */
+const intro=$('intro');let abierta=false,timers=[];
+const luego=(ms,f)=>timers.push(setTimeout(f,ms));
+const audio=$('audio'),bm=$('btnMusica');
+function sonar(){bm.classList.add('on');audio.play().then(()=>{bm.classList.add('sonando');bm.setAttribute('aria-pressed','true');bm.setAttribute('aria-label','Pausar la música')}).catch(()=>{bm.classList.remove('sonando')})}
+bm.addEventListener('click',()=>{if(audio.paused){sonar()}else{audio.pause();bm.classList.remove('sonando');bm.setAttribute('aria-pressed','false');bm.setAttribute('aria-label','Reproducir la música')}});
+bm.querySelector('.ic').textContent='♪';
+function mostrar(){
+  timers.forEach(clearTimeout);intro.classList.add('fuera');
+  $('contenido').removeAttribute('aria-hidden');document.body.style.overflow='';
+  setTimeout(()=>intro.remove(),1300);
+}
+function lluvia(){
+  for(let i=0;i<16;i++){const im=document.createElement('img');im.src=PETALOS[i%3];im.className='cae-item';im.alt='';
+    im.style.cssText=`left:${Math.random()*95}vw;width:${26+Math.random()*26}px;--d:${2.6+Math.random()*2}s;--x:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*720}deg;animation-delay:${Math.random()*1.4}s`;
+    document.body.appendChild(im);setTimeout(()=>im.remove(),6000)}
+  const R=document.querySelector('.base').getBoundingClientRect(),pw=R.width*.56,ph=pw*1.4;
+  [[FOTOS[0][0],R.left-R.width/2-pw/2,R.top+R.height/2-ph/2,'-7deg'],[FOTOS[2][0],R.left+R.width*.58-pw/2,R.top+R.height*.55,'5deg']].forEach((f,i)=>{
+    const d=document.createElement('div');d.className='pol pol-cae';d.style.cssText=`left:${f[1]}px;top:${f[2]}px;width:${pw*(f[4]||1)}px;--r:${f[3]};animation-delay:${i*.45}s`;
+    d.innerHTML=`<img class="foto" src="${f[0]}" alt=""><img class="marco" src="${POLA}" alt="">`;intro.appendChild(d)});
+}
+function abrir(){
+  if(abierta)return;abierta=true;$('toca').classList.add('fuera');sonar();
+  if(reduce){mostrar();return}
+  const c=$('candado');c.classList.add('libre');
+  luego(650,()=>{c.classList.add('cae');$('banda').classList.add('cae')});
+  luego(1450,()=>{$('libro').classList.add('abierta');$('tapa').classList.add('vuelta')});
+  luego(2980,()=>$('libro').classList.add('tapaok'));
+  luego(3050,()=>$('h1').classList.add('vuelta'));
+  luego(3550,()=>$('h2').classList.add('vuelta'));
+  luego(4500,lluvia);
+  luego(7600,mostrar);
+}
+document.body.style.overflow='hidden';
+$('candado').addEventListener('click',abrir);
+$('saltar').addEventListener('click',()=>{if(!abierta)sonar();abierta=true;mostrar()});
+/* ritmo de renglones: bloques no textuales ocupan renglones enteros */
+const L=32;function ritmo(){document.querySelectorAll('.hoja .snap').forEach(el=>{el.style.marginBottom='0px';const h=el.offsetHeight+parseFloat(getComputedStyle(el).marginTop||0);el.style.marginBottom=((Math.ceil(h/L)*L)-h)+'px'})}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(ritmo);addEventListener('resize',ritmo);addEventListener('load',ritmo);
+}
+</script>
+</body>
+</html>
